@@ -1,0 +1,285 @@
+/*
+ * Eventum Wellness — vzhled webu wellness (načítá se jen tam, inc/wellness.php).
+ * Podle schváleného prototypu prototype/wellness-v0.1.html (Павел 2.12.2026: «Нравится»).
+ * Barvy z palety theme.json (přebarvené pro wellness), písmo Onest ze šablony. Mobile-first.
+ */
+
+.eventum-wellness{
+  --wl-night:var(--wp--preset--color--dark,#17142B);
+  --wl-night-2:var(--wp--preset--color--night-2,#231E3D);
+  --wl-violet:var(--wp--preset--color--accent-ink,#5A3FC0);
+  --wl-lilac:var(--wp--preset--color--accent,#C9BCFF);
+  --wl-lilac-2:var(--wp--preset--color--accent-2,#B5A4FF);
+  --wl-lilac-soft:var(--wp--preset--color--cream,#ECE7FF);
+  --wl-amber:var(--wp--preset--color--amber,#E2A15A);
+  --wl-sand:var(--wp--preset--color--base,#F7F3EE);
+  --wl-ink:var(--wp--preset--color--contrast,#2A2638);
+  --wl-muted:var(--wp--preset--color--muted,#6B6679);
+  --wl-line:var(--wp--preset--color--line,#E6DFD6);
+  --wl-radius:22px;
+  --wl-radius-s:14px;
+  --wl-gap:clamp(56px,9vw,112px);
+  --wl-shadow:0 18px 50px rgba(23,20,43,.10);
+  background:var(--wl-sand);
+  color:var(--wl-ink);
+  font-family:'Onest',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  font-size:1.0625rem;
+  line-height:1.65;
+}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.eventum-wellness *{transition:none!important;animation:none!important}}
+.eventum-wellness img{max-width:100%;height:auto}
+.eventum-wellness a{color:var(--wl-violet)}
+.eventum-wellness :focus-visible{outline:3px solid var(--wl-violet);outline-offset:3px}
+.eventum-wellness .wl-dark :focus-visible,.eventum-wellness .wl-hero :focus-visible,.eventum-wellness .wl-header :focus-visible,.eventum-wellness .wl-footer :focus-visible{outline-color:var(--wl-lilac)}
+.eventum-wellness h1,.eventum-wellness h2,.eventum-wellness h3{font-family:inherit;font-weight:600;line-height:1.15;letter-spacing:-.01em;margin:0 0 .5em;color:var(--wl-night);text-transform:none}
+.eventum-wellness h1{font-size:clamp(2.2rem,6.4vw,4.1rem)}
+.eventum-wellness h2{font-size:clamp(1.8rem,4.4vw,2.8rem)}
+.eventum-wellness h3{font-size:1.25rem}
+.eventum-wellness p{margin:0 0 1em}
+.eventum-wellness .screen-reader-text{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+
+/* Kadence obaly: celá šířka, žádné okraje mezi bloky (rytmus řídí sekce) */
+.eventum-wellness .eventum-content > *{margin-top:0;margin-bottom:0}
+.eventum-wellness .site-main,.eventum-wellness .content-area{margin:0}
+.eventum-wellness .entry.content-bg{background:transparent;box-shadow:none}
+
+/* ---------- Sloupec a sekce ---------- */
+.wl-wrap,.eventum-wellness .kb-inside-inner-col{max-width:1180px;margin:0 auto;padding:0 16px;box-sizing:border-box}
+@media (min-width:700px){.wl-wrap,.eventum-wellness .kb-inside-inner-col{padding:0 32px}}
+.eventum-wellness .eventum-section{padding:var(--wl-gap) 0}
+.eventum-wellness .wl-flush-top{padding-top:0}
+.eventum-wellness .wl-white{background:#fff}
+.eventum-wellness .wl-kicker{display:block;font-size:.8rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--wl-violet);margin-bottom:14px}
+.eventum-wellness .wl-lead{font-size:clamp(1.08rem,1.6vw,1.22rem);color:var(--wl-muted);max-width:640px}
+.eventum-wellness .wl-todo,.eventum-wellness .wl-gift p.wl-todo,.eventum-wellness .wl-dark p.wl-todo{display:inline-block;font-size:.85rem;font-weight:600;color:#7A4B00;background:#FFF1D6;border:1px dashed var(--wl-amber);border-radius:8px;padding:4px 10px}
+
+/* ---------- Tlačítka (odkazy v šabloně i bloky core/button) ---------- */
+a.wl-btn,.wl-btn > .wp-block-button__link{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:52px;padding:12px 26px;border-radius:999px;font-family:inherit;font-size:1rem;font-weight:600;line-height:1.2;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s;box-shadow:none;text-transform:none;letter-spacing:0}
+a.wl-btn--lilac,.wl-btn--lilac > .wp-block-button__link{background:var(--wl-lilac);color:var(--wl-night)}
+a.wl-btn--lilac:hover,.wl-btn--lilac > .wp-block-button__link:hover{background:var(--wl-lilac-2);color:var(--wl-night)}
+a.wl-btn--night,.wl-btn--night > .wp-block-button__link{background:var(--wl-night);color:#fff}
+a.wl-btn--night:hover,.wl-btn--night > .wp-block-button__link:hover{background:var(--wl-night-2);color:#fff}
+a.wl-btn--ghost,.wl-btn--ghost > .wp-block-button__link{background:transparent;border-color:rgba(255,255,255,.7);color:#fff}
+a.wl-btn--ghost:hover,.wl-btn--ghost > .wp-block-button__link:hover{background:rgba(255,255,255,.12);color:#fff}
+.eventum-wellness .wl-btns{display:flex;flex-wrap:wrap;gap:12px}
+.eventum-wellness .wp-block-buttons.wl-btns > .wp-block-button{margin:0}
+
+/* ---------- Hlavička ---------- */
+.wl-header{position:relative;z-index:50;color:#fff;background:var(--wl-night)}
+.wl-header--overlay{position:absolute;left:0;right:0;top:0;background:transparent}
+.admin-bar .wl-header--overlay{top:32px}
+@media (max-width:782px){.admin-bar .wl-header--overlay{top:46px}}
+.wl-header__in{display:flex;align-items:center;gap:20px;min-height:76px;position:relative}
+.wl-brand{display:flex;flex-direction:column;line-height:1;color:#fff;text-decoration:none}
+.eventum-wellness a.wl-brand{color:#fff}
+.wl-brand b{font-size:1.3rem;letter-spacing:.14em;font-weight:600}
+.wl-brand span{font-size:.82rem;letter-spacing:.32em;text-transform:uppercase;color:var(--wl-lilac);margin-top:5px}
+.wl-nav{display:none;gap:clamp(14px,1.8vw,28px);margin-left:auto}
+.eventum-wellness .wl-nav a{color:#fff;text-decoration:none;font-size:.98rem;opacity:.9}
+.eventum-wellness .wl-nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.wl-header__cta{display:none!important;min-height:44px!important;padding:8px 18px!important;font-size:.95rem!important}
+.wl-menu-btn{background:none;border:0;color:#fff;width:44px;height:44px;margin-left:auto;padding:8px;cursor:pointer;box-shadow:none}
+.wl-menu-btn:hover,.wl-menu-btn:focus{background:none;color:#fff}
+.wl-menu-btn svg{width:28px;height:28px}
+.wl-mobile-nav{position:absolute;top:76px;left:12px;right:12px;background:var(--wl-night);border-radius:var(--wl-radius-s);padding:10px 8px;box-shadow:var(--wl-shadow)}
+.wl-mobile-nav[hidden]{display:none}
+.eventum-wellness .wl-mobile-nav a{display:block;color:#fff;text-decoration:none;padding:12px 14px;border-radius:10px}
+.eventum-wellness .wl-mobile-nav a:hover{background:var(--wl-night-2)}
+@media (min-width:600px){.wl-header__cta{display:inline-flex!important;margin-left:auto}.wl-menu-btn{margin-left:4px}}
+@media (min-width:1024px){.wl-nav{display:flex}.wl-header__cta{margin-left:8px}.wl-menu-btn,.wl-mobile-nav{display:none!important}}
+
+/* ---------- Úvod (core/cover) ---------- */
+.eventum-wellness .wl-hero.wp-block-cover{min-height:min(100svh,880px);align-items:flex-end;padding:0;color:#fff}
+.eventum-wellness .wl-hero .wp-block-cover__background{background:linear-gradient(180deg,rgba(23,20,43,.55) 0%,rgba(23,20,43,.25) 35%,rgba(23,20,43,.88) 100%)!important;opacity:1!important}
+.eventum-wellness .wl-hero .wp-block-cover__inner-container{width:100%;max-width:none;padding:130px 0 clamp(40px,7vw,84px)}
+.eventum-wellness .wl-hero .wl-kicker{color:var(--wl-lilac)}
+.eventum-wellness .wl-hero h1{color:#fff;max-width:820px}
+.eventum-wellness .wl-hero .wl-hero__lead{color:rgba(255,255,255,.86);max-width:600px;font-size:clamp(1.05rem,1.6vw,1.2rem)}
+.eventum-wellness .wl-facts{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none}
+.eventum-wellness .wl-facts li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);border-radius:999px;padding:8px 16px;font-size:.95rem;margin:0}
+.eventum-wellness .wl-facts strong{color:var(--wl-lilac);font-weight:600}
+
+/* ---------- Pro koho ---------- */
+.eventum-wellness .wl-why{display:grid;gap:14px;grid-template-columns:1fr;margin:34px 0 0;padding:0;list-style:none}
+.eventum-wellness .wl-why li{background:#fff;border:1px solid var(--wl-line);border-radius:var(--wl-radius);padding:22px 24px;margin:0;color:var(--wl-muted);font-size:1rem}
+.eventum-wellness .wl-why li::before{content:"";display:block;width:36px;height:4px;border-radius:4px;background:var(--wl-lilac);margin-bottom:14px}
+.eventum-wellness .wl-why strong{display:block;color:var(--wl-night);font-size:1.2rem;font-weight:600;margin-bottom:4px}
+@media (min-width:700px){.eventum-wellness .wl-why{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1024px){.eventum-wellness .wl-why{grid-template-columns:repeat(4,1fr)}}
+
+/* ---------- Sauny ---------- */
+.eventum-wellness .wl-saunas{display:grid;gap:16px;margin-top:34px}
+.eventum-wellness .wl-sauna{background:#fff;border-radius:var(--wl-radius);overflow:hidden;border:1px solid var(--wl-line);display:flex;flex-direction:column}
+.eventum-wellness .wl-sauna .wp-block-image{margin:0}
+.eventum-wellness .wl-sauna img{aspect-ratio:4/3;object-fit:cover;width:100%;display:block}
+.eventum-wellness .wl-sauna__body{padding:22px 24px 26px}
+.eventum-wellness .wl-temp{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 6px;color:var(--wl-muted);font-size:.95rem}
+.eventum-wellness .wl-temp strong{font-size:2rem;font-weight:600;color:var(--wl-night);white-space:nowrap}
+.eventum-wellness .wl-temp::after{content:"";flex:0 0 100%;height:8px;border-radius:99px;margin:8px 0 10px;background:linear-gradient(90deg,#F3D6A8,var(--wl-amber) 60%,#C8642E) left/var(--wl-t,100%) 100% no-repeat,#F0EBE4}
+.eventum-wellness .wl-temp--100{--wl-t:100%}
+.eventum-wellness .wl-temp--60{--wl-t:60%}
+.eventum-wellness .wl-temp--48{--wl-t:48%}
+.eventum-wellness .wl-sauna__body > p:not(.wl-temp){color:var(--wl-muted);font-size:1rem;margin:0}
+@media (min-width:900px){.eventum-wellness .wl-saunas{grid-template-columns:repeat(3,1fr)}}
+.eventum-wellness .wl-ice{margin-top:18px;background:var(--wl-night);color:rgba(255,255,255,.88);border-radius:var(--wl-radius);padding:22px 24px 22px 76px;position:relative}
+.eventum-wellness .wl-ice::before{content:"";position:absolute;left:24px;top:22px;width:36px;height:36px;background:var(--wl-lilac);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 2v20M4.9 6.5l14.2 11M19.1 6.5 4.9 17.5M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 2v20M4.9 6.5l14.2 11M19.1 6.5 4.9 17.5M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.eventum-wellness .wl-ice p{margin:0}
+.eventum-wellness .wl-ice strong{color:#fff}
+.eventum-wellness .wl-rhythm{display:grid;gap:12px;margin:40px 0 0;padding:0;list-style:none;counter-reset:wlr}
+.eventum-wellness .wl-rhythm li{position:relative;background:var(--wl-lilac-soft);border-radius:var(--wl-radius-s);padding:18px 20px 18px 64px;counter-increment:wlr;margin:0;color:var(--wl-muted);font-size:.98rem}
+.eventum-wellness .wl-rhythm li::before{content:counter(wlr);position:absolute;left:18px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--wl-violet);color:#fff;font-weight:600;display:grid;place-items:center}
+.eventum-wellness .wl-rhythm strong{display:block;color:var(--wl-night);font-weight:600}
+@media (min-width:900px){.eventum-wellness .wl-rhythm{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- Split (relaxace, koupele, masáže, kolárium) ---------- */
+.eventum-wellness .wl-split{display:grid;gap:clamp(28px,5vw,64px);align-items:center}
+.eventum-wellness .wl-split__img{border-radius:var(--wl-radius);overflow:hidden;box-shadow:var(--wl-shadow);margin:0}
+.eventum-wellness .wl-split__img img{width:100%;aspect-ratio:16/11;object-fit:cover;display:block}
+@media (min-width:900px){
+  .eventum-wellness .wl-split{grid-template-columns:1fr 1fr}
+  .eventum-wellness .wl-split--rev > .wl-split__img{order:2}
+  .eventum-wellness .wl-split__img img{aspect-ratio:4/5}
+  .eventum-wellness .wl-split__img--arch{border-radius:999px 999px var(--wl-radius) var(--wl-radius)}
+}
+.eventum-wellness .wl-list{list-style:none;padding:0;margin:22px 0 0}
+.eventum-wellness .wl-list li{padding:16px 0;border-top:1px solid var(--wl-line);margin:0;color:var(--wl-muted);font-size:1rem}
+.eventum-wellness .wl-list li:last-child{border-bottom:1px solid var(--wl-line)}
+.eventum-wellness .wl-list strong{display:block;color:var(--wl-night);font-size:1.08rem;font-weight:600;margin-bottom:2px}
+.eventum-wellness .wl-mini{display:none}
+@media (min-width:700px){
+  .eventum-wellness .wl-mini{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+  .eventum-wellness .wl-mini .wp-block-image{margin:0}
+  .eventum-wellness .wl-mini img{border-radius:var(--wl-radius-s);aspect-ratio:1;object-fit:cover;width:100%}
+}
+
+/* koupele */
+.eventum-wellness .wl-baths{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px;counter-reset:wlb}
+.eventum-wellness .wl-baths li{position:relative;background:#fff;border:1px solid var(--wl-line);border-radius:var(--wl-radius-s);padding:16px 18px 16px 46px;margin:0;color:var(--wl-muted);font-size:.97rem}
+.eventum-wellness .wl-baths li::before{content:"";position:absolute;left:18px;top:22px;width:14px;height:14px;border-radius:50%;background:#B9A7E0}
+.eventum-wellness .wl-baths li:nth-child(1)::before{background:#9FB7D9}
+.eventum-wellness .wl-baths li:nth-child(2)::before{background:#7A5C3E}
+.eventum-wellness .wl-baths li:nth-child(3)::before{background:#E7A7B5}
+.eventum-wellness .wl-baths li:nth-child(5)::before{background:#E9C46A}
+.eventum-wellness .wl-baths strong{display:block;color:var(--wl-night);font-weight:600}
+.eventum-wellness .wl-pill{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin:22px 0 0;background:var(--wl-night);color:#fff;border-radius:var(--wl-radius-s);padding:16px 20px}
+.eventum-wellness .wl-pill strong{color:var(--wl-lilac);font-size:1.2rem;font-weight:600}
+
+/* ---------- Tmavá sekce (kolárium) ---------- */
+.eventum-wellness .wl-dark{background:var(--wl-night);color:rgba(255,255,255,.86)}
+.eventum-wellness .wl-dark h2,.eventum-wellness .wl-dark h3{color:#fff}
+.eventum-wellness .wl-dark .wl-kicker{color:var(--wl-lilac)}
+.eventum-wellness .wl-dark .wl-lead{color:rgba(255,255,255,.75)}
+.eventum-wellness .wl-prices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+.eventum-wellness .wl-prices div{background:var(--wl-night-2);border:1px solid rgba(255,255,255,.12);border-radius:var(--wl-radius-s);padding:18px}
+.eventum-wellness .wl-prices strong{display:block;color:#fff;font-size:1.6rem;font-weight:600}
+.eventum-wellness .wl-prices span{font-size:.92rem;color:rgba(255,255,255,.7)}
+.eventum-wellness .wl-warn{border-left:3px solid var(--wl-amber);padding:6px 0 6px 14px;font-size:.92rem;color:rgba(255,255,255,.78)}
+
+/* ---------- Ceník (shortcode [eventum_wellness_cenik]) ---------- */
+.eventum-wellness .wl-tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}
+.eventum-wellness .wl-tile{background:#fff;border:1px solid var(--wl-line);border-radius:var(--wl-radius);padding:22px 20px}
+.eventum-wellness .wl-tile span{display:block;color:var(--wl-muted);font-size:.95rem}
+.eventum-wellness .wl-tile strong{display:block;font-size:clamp(1.9rem,4vw,2.5rem);font-weight:600;color:var(--wl-night);line-height:1.1;margin-top:6px}
+@media (min-width:900px){.eventum-wellness .wl-tiles{grid-template-columns:repeat(4,1fr)}}
+.eventum-wellness .wl-more{margin-top:16px;background:#fff;border:1px solid var(--wl-line);border-radius:var(--wl-radius);overflow:hidden}
+.eventum-wellness .wl-more summary{cursor:pointer;list-style:none;padding:20px 24px;font-weight:600;color:var(--wl-night);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.eventum-wellness .wl-more summary::-webkit-details-marker{display:none}
+.eventum-wellness .wl-more summary::after{content:"+";font-size:1.5rem;font-weight:400;color:var(--wl-violet)}
+.eventum-wellness .wl-more[open] summary::after{content:"−"}
+.eventum-wellness .wl-more__in{overflow-x:auto;padding:0 24px 22px}
+.eventum-wellness .wl-tbl{width:100%;border-collapse:collapse;font-size:.98rem;margin:0 0 14px;border:0}
+.eventum-wellness .wl-tbl th,.eventum-wellness .wl-tbl td{text-align:left;padding:12px 10px;border:0;border-top:1px solid var(--wl-line);white-space:nowrap;background:none}
+.eventum-wellness .wl-tbl thead th{font-weight:600;color:var(--wl-muted);font-size:.85rem;border-top:0}
+.eventum-wellness .wl-tbl td,.eventum-wellness .wl-tbl thead th:not(:first-child){text-align:right}
+.eventum-wellness .wl-tbl tbody th{font-weight:400}
+.eventum-wellness .wl-note{font-size:.9rem;color:var(--wl-muted)}
+.eventum-wellness .wl-cards2{display:grid;gap:16px;margin-top:16px}
+@media (min-width:900px){.eventum-wellness .wl-cards2{grid-template-columns:1.2fr 1fr}}
+.eventum-wellness .wl-card{background:#fff;border:1px solid var(--wl-line);border-radius:var(--wl-radius);padding:26px}
+.eventum-wellness .wl-card--night{background:var(--wl-night);color:rgba(255,255,255,.85);border-color:var(--wl-night)}
+.eventum-wellness .wl-card--night h3{color:#fff}
+.eventum-wellness .wl-card--night .wl-kicker{color:var(--wl-lilac)}
+.eventum-wellness .wl-card--night .wl-note{color:rgba(255,255,255,.65)}
+.eventum-wellness .wl-rows{list-style:none;padding:0;margin:16px 0 20px}
+.eventum-wellness .wl-rows li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--wl-line);margin:0}
+.eventum-wellness .wl-card--night .wl-rows li{border-color:rgba(255,255,255,.14)}
+.eventum-wellness .wl-rows b{font-weight:600;white-space:nowrap}
+
+/* ---------- Poukaz (core/cover + formulář) ---------- */
+.eventum-wellness .wl-gift.wp-block-cover{padding:var(--wl-gap) 0;min-height:0;color:#fff}
+.eventum-wellness .wl-gift .wp-block-cover__background{background:var(--wl-night)!important;opacity:.72!important}
+.eventum-wellness .wl-gift .wp-block-cover__inner-container{width:100%;max-width:none}
+.eventum-wellness .wl-gift__grid{display:grid;gap:32px;align-items:center}
+@media (min-width:900px){.eventum-wellness .wl-gift__grid{grid-template-columns:1.1fr 1fr}}
+.eventum-wellness .wl-gift h2{color:#fff}
+.eventum-wellness .wl-gift .wl-kicker{color:var(--wl-lilac)}
+.eventum-wellness .wl-gift p{color:rgba(255,255,255,.86)}
+.eventum-wellness .eventum-form{background:#fff;color:var(--wl-ink);border-radius:var(--wl-radius);padding:26px;box-shadow:var(--wl-shadow);margin:0}
+.eventum-wellness .wl-gift .eventum-form p{color:var(--wl-muted)}
+.eventum-wellness .eventum-form .ev-form__title{font-size:1.25rem;font-weight:600;color:var(--wl-night)}
+.eventum-wellness .eventum-form label{display:block;font-weight:600;font-size:.95rem;margin:12px 0 6px;color:var(--wl-ink)}
+.eventum-wellness .eventum-form input:not([type=checkbox]):not([type=hidden]),.eventum-wellness .eventum-form select,.eventum-wellness .eventum-form textarea{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--wl-line);border-radius:12px;background:#fff;color:var(--wl-ink);box-sizing:border-box}
+.eventum-wellness .eventum-form textarea{min-height:90px}
+.eventum-wellness .eventum-form button[type=submit]{width:100%;margin-top:18px;min-height:52px;border:0;border-radius:999px;background:var(--wl-night);color:#fff;font:600 1rem/1.2 inherit;font-family:inherit;cursor:pointer}
+.eventum-wellness .eventum-form button[type=submit]:hover{background:var(--wl-night-2)}
+.eventum-wellness .eventum-form small,.eventum-wellness .eventum-form .ev-form__note{font-size:.85rem;color:var(--wl-muted)}
+
+/* ---------- Kontakt ---------- */
+.eventum-wellness .wl-contact{display:grid;gap:16px;margin-top:28px}
+@media (min-width:900px){.eventum-wellness .wl-contact{grid-template-columns:repeat(3,1fr)}}
+.eventum-wellness .wl-contact .wl-card h3{margin-bottom:.6em}
+.eventum-wellness .ev-hours .hours,.eventum-wellness .ev-hours > *{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--wl-line);margin:0}
+.eventum-wellness .ev-hours > *:first-child{border-top:0}
+
+/* ---------- Patička a lišta v telefonu ---------- */
+.wl-footer{background:var(--wl-night);color:rgba(255,255,255,.7);padding:48px 0 calc(96px + env(safe-area-inset-bottom));font-size:.95rem}
+.wl-footer__in{display:grid;gap:24px}
+.eventum-wellness .wl-footer a{color:rgba(255,255,255,.85)}
+.wl-footer p{margin:14px 0 0}
+.wl-legal{display:flex;flex-wrap:wrap;gap:8px 22px;border-top:1px solid rgba(255,255,255,.14);padding-top:20px}
+.wl-legal .ev-souhlas-link{background:none;border:0;padding:0;color:rgba(255,255,255,.85);font:inherit;cursor:pointer}
+@media (min-width:900px){.wl-footer{padding-bottom:48px}.wl-footer__in{grid-template-columns:1.2fr 1fr 1fr}.wl-legal{grid-column:1/-1}}
+.eventum-wellness a.wl-cross{display:flex;gap:14px;align-items:center;justify-content:space-between;text-decoration:none;color:#fff;background:var(--wl-night-2);border-radius:var(--wl-radius-s);padding:16px 18px}
+.wl-cross span{color:var(--wl-amber);font-weight:600;white-space:nowrap}
+.wl-sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(247,243,238,.96);backdrop-filter:blur(8px);border-top:1px solid var(--wl-line)}
+.wl-sticky .wl-btn{flex:1;min-height:50px;padding:10px 8px}
+@media (min-width:900px){.wl-sticky{display:none}}
+
+/* ---------- Telefon: kratší stránka ---------- */
+@media (max-width:899px){
+  .eventum-wellness .wl-sauna img{aspect-ratio:16/10}
+  .eventum-wellness .wl-saunas{grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;margin:34px -16px 0;padding:0 16px 6px;scrollbar-width:none}
+  .eventum-wellness .wl-sauna{scroll-snap-align:start}
+  .eventum-wellness .wl-ice{padding:22px 24px}
+  .eventum-wellness .wl-ice::before{position:static;display:block;width:30px;height:30px;margin-bottom:10px}
+}
+
+/* ---------- Podstránky ---------- */
+.eventum-wellness .wl-hero--page.wp-block-cover{min-height:min(62svh,560px)}
+.eventum-wellness .wl-hero--page h1{font-size:clamp(2rem,5.4vw,3.4rem)}
+.eventum-wellness .wl-page-head{padding-top:clamp(40px,6vw,72px)}
+.eventum-wellness .wl-mt{margin-top:24px}
+.eventum-wellness .wl-split--even{align-items:start}
+@media (min-width:900px){.eventum-wellness .wl-rhythm--col{grid-template-columns:1fr}}
+a.wl-btn--outline,.wl-btn--outline > .wp-block-button__link{background:transparent;border-color:var(--wl-night);color:var(--wl-night)}
+a.wl-btn--outline:hover,.wl-btn--outline > .wp-block-button__link:hover{background:var(--wl-night);color:#fff}
+.eventum-wellness .wl-dark .wl-pill{background:var(--wl-night-2)}
+
+/* Právní texty (značky ze content/pravni/*.blocks.html: .ev-page-head .kb-narrow .ev-legal) */
+.eventum-wellness .ev-page-head{padding-top:clamp(40px,6vw,72px)}
+.eventum-wellness .kb-narrow{max-width:900px}
+.eventum-wellness .ev-legal h1{font-size:clamp(2rem,5vw,3.2rem)}
+.eventum-wellness .ev-legal h2{font-size:clamp(1.3rem,2.6vw,1.6rem);margin-top:1.6em}
+.eventum-wellness .ev-legal h3{margin-top:1.2em}
+.eventum-wellness .ev-legal .kb-lead{color:var(--wl-muted)}
+.eventum-wellness .ev-legal ul,.eventum-wellness .ev-legal ol{padding-left:1.3em;margin:0 0 1em}
+.eventum-wellness .ev-legal li{margin:.25em 0}
+.eventum-wellness .ev-legal table{border-collapse:collapse;width:100%;font-size:.95rem;margin:0 0 1em}
+.eventum-wellness .ev-legal td,.eventum-wellness .ev-legal th{border:1px solid var(--wl-line);padding:8px 10px;text-align:left;vertical-align:top}
+
+/* Odkazy na podstránky v patičce */
+.wl-footer-nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+.eventum-wellness .wl-footer-nav a{color:#fff;text-decoration:none;font-weight:600}
+.eventum-wellness .wl-footer-nav a:hover{text-decoration:underline}
+@media (min-width:900px){.wl-footer-nav{grid-column:1/-1}}

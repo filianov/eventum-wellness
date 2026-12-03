@@ -1,0 +1,7 @@
+/* Eventum Web — jen funkční minimum. Vzhled karet, ceníku a formuláře je v šabloně Eventum. */
+.ev-ceny .tabpanel[hidden]{display:none}
+.eventum-form .ev-hp{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.eventum-form select{max-width:100%}
+.ev-form-msg ul{margin:6px 0 0 1.1em;padding:0}
+.ev-form-msg li{margin:0}
+.ev-ceny,.ev-wellness,.ev-kontakt,.ev-multisport{min-width:0}

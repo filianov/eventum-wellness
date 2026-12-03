@@ -283,3 +283,13 @@ a.wl-btn--outline:hover,.wl-btn--outline > .wp-block-button__link:hover{backgrou
 .eventum-wellness .wl-footer-nav a{color:#fff;text-decoration:none;font-weight:600}
 .eventum-wellness .wl-footer-nav a:hover{text-decoration:underline}
 @media (min-width:900px){.wl-footer-nav{grid-column:1/-1}}
+
+/* Přepínač jazyků CZ / EN (eventum_lang_switcher) */
+.eventum-wellness .wl-header a.lang-switch{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:44px;padding:0 6px;color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;letter-spacing:.06em}
+.eventum-wellness .wl-header a.lang-switch:hover{color:var(--wl-lilac)}
+.eventum-wellness .wl-header__in > a.lang-switch{display:none}
+@media (min-width:600px){.eventum-wellness .wl-header__in > a.lang-switch{display:inline-flex;margin-left:auto}.eventum-wellness .wl-header__in > a.lang-switch + .wl-header__cta{margin-left:4px}}
+@media (min-width:1024px){.eventum-wellness .wl-header__in > a.lang-switch{margin-left:0}}
+.eventum-wellness .wl-mobile-nav .mobile-nav__lang{display:flex;gap:8px;padding:6px 6px 12px;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:6px}
+.eventum-wellness .wl-mobile-nav .mobile-nav__lang a.lang-switch{min-width:64px;border:1px solid rgba(255,255,255,.3);border-radius:999px;text-align:center}
+.eventum-wellness .wl-mobile-nav .mobile-nav__lang a[aria-current]{background:var(--wl-lilac);color:var(--wl-night);border-color:var(--wl-lilac)}
